@@ -1,4 +1,4 @@
-name: Build Starlight Mod
+name: Build Starlight Android Mod
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -18,12 +18,11 @@ jobs:
         with:
           dotnet-version: '6.0.x'
 
-      - name: Build DLL
+      - name: Restore & Build DLL
         run: dotnet build -c Release
 
       - name: Upload Mod Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Fortegreen255-Mod
+          name: Fortegreen255-Android
           path: bin/Release/net6.0/Fortegreen255.dll
-          
