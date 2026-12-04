@@ -5,7 +5,6 @@ using UnityEngine;
 using UnityEngine.Events;
 
 [BepInPlugin("com.starlight.color255button", "Fortegreen 255 Button", "1.0.0")]
-[BepInProcess("Among Us.exe")]
 public class Color255Plugin : BasePlugin
 {
     public override void Load()
