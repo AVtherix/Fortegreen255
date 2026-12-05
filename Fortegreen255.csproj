@@ -11,7 +11,7 @@
     <PackageReference Include="AmongUs.GameLibs.Android" Version="2026.9.29" PrivateAssets="all" GeneratePathProperty="true" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Reference Include="$(PkgAmongUs_GameLibs_Android)\**\*.dll" />
+  <ItemGroup Condition="'$(PkgAmongUs_GameLibs_Android)' != ''">
+    <Reference Include="$(PkgAmongUs_GameLibs_Android)/interop/*.dll" />
   </ItemGroup>
 </Project>
