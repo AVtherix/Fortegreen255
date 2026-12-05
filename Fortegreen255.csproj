@@ -4,7 +4,6 @@
     <AssemblyName>Fortegreen255</AssemblyName>
     <Version>1.0.0</Version>
     <LangVersion>latest</LangVersion>
-    <RestoreAdditionalProjectSources>https://bepinex.dev</RestoreAdditionalProjectSources>
   </PropertyGroup>
 
   <ItemGroup>
