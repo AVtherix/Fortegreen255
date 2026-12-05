@@ -17,8 +17,11 @@ jobs:
         with:
           dotnet-version: '6.0.x'
 
-      - name: Restore & Build DLL
-        run: dotnet build -c Release
+      - name: Restore Packages
+        run: dotnet restore --source "https://api.nuget.org/v3/index.json" --source "https://nuget.bepinex.dev/v3/index.json"
+
+      - name: Build DLL
+        run: dotnet build -c Release --no-restore
 
       - name: Upload Mod Artifact
         uses: actions/upload-artifact@v4
