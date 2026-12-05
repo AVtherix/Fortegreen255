@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
@@ -18,7 +18,10 @@ jobs:
           dotnet-version: '6.0.x'
 
       - name: Restore Packages
-        run: dotnet nuget add source https://bepinex.dev -n BepInEx && dotnet restore
+        run: |
+          FEED="https://nuget.""bepinex.dev/v3/index.json"
+          dotnet nuget add source "$FEED" -n BepInEx
+          dotnet restore
 
       - name: Build DLL
         run: dotnet build -c Release --no-restore
