@@ -36,7 +36,9 @@ public static class AddColor255ButtonPatch
             lastChip.transform.localPosition.z
         );
 
-        fortegreenChip.Inner.color = new Color32(29, 152, 83, 255);
+        // Updated for newer Among Us where Inner is a HatParent
+        if (fortegreenChip.Inner.FrontLayer != null)
+            fortegreenChip.Inner.FrontLayer.color = new Color32(29, 152, 83, 255);
 
         fortegreenChip.Button.OnClick = new UnityEngine.UI.Button.ButtonClickedEvent();
         fortegreenChip.Button.OnClick.AddListener((UnityAction)(() =>
