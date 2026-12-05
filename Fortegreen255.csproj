@@ -7,11 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" PrivateAssets="all" />
-    <PackageReference Include="AmongUs.GameLibs.Android" Version="2026.9.29" PrivateAssets="all" GeneratePathProperty="true" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(PkgAmongUs_GameLibs_Android)' != ''">
-    <Reference Include="$(PkgAmongUs_GameLibs_Android)/interop/*.dll" />
+    <PackageReference Include="AmongUs.GameLibs.Android" Version="2026.9.29" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.*" Private="false" ExcludeAssets="runtime;native" />
+    <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.0.1" PrivateAssets="all" ExcludeAssets="runtime" />
   </ItemGroup>
 </Project>
