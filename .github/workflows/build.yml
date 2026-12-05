@@ -18,7 +18,7 @@ jobs:
           dotnet-version: '6.0.x'
 
       - name: Restore Packages
-        run: dotnet restore --source "https://nuget.org" --source "https://bepinex.dev"
+        run: dotnet nuget add source https://bepinex.dev -n BepInEx && dotnet restore
 
       - name: Build DLL
         run: dotnet build -c Release --no-restore
