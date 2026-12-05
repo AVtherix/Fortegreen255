@@ -24,7 +24,10 @@ jobs:
           dotnet restore
 
       - name: Build DLL
-        run: dotnet build -c Release --no-restore
+        run: |
+          GAME_LIBS=$(dirname $(find ~/.nuget/packages/amongus.gamelibs.android -name "Assembly-CSharp.dll" | head -n 1))
+          echo "Found game libs at: $GAME_LIBS"
+          dotnet build -c Release --no-restore -p:GameLibsPath="$GAME_LIBS"
 
       - name: Upload Mod Artifact
         uses: actions/upload-artifact@v4
